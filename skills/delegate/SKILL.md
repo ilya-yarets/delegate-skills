@@ -3,16 +3,20 @@ name: delegate
 description: Execute a requested task directly or with native subagents, choosing the shortest path to a verified result and retaining ownership of integration.
 license: MIT
 metadata:
-  version: "0.1.4"
+  version: "0.1.5"
 ---
 
 # Delegate
 
-Invoke `$delegate` with a new task or a request to continue the current one, such as `$delegate продолжай`. Keep the coordinator on the user's selected model. When continuing, reuse accepted work, decisions, and sources. Follow the host and project rules for delegation, tools, and approvals.
+Invoke `$delegate` with a new task or a request to continue the current one, such as `$delegate continue`. Keep the coordinator on the user's selected model. When continuing, reuse accepted work, decisions, and sources. Follow the host and project rules for delegation, tools, and approvals.
+
+Follow the user's language for replies unless they specify another language. Follow explicit language requirements for deliverables and preserve source excerpts in their original wording when quoting evidence.
 
 ## Choose the execution path
 
 Identify the deliverable, its requirements, the evidence that will establish completion, and the work that depends on earlier results. Choose the path that meets those requirements in the shortest expected time to a **verified result**. Include briefing, the slowest necessary branch, queueing, integration, verification, and likely rework. When two paths are similarly fast, prefer the one expected to use fewer tokens.
+
+Do an obvious local step directly when it takes less time than briefing and checking a worker. Delegate a bounded outcome when its faster completion, overlap with necessary coordinator work, or independent judgment is worth the coordination cost.
 
 | Path | Use when | Example |
 |---|---|---|
@@ -28,13 +32,13 @@ When delegation is worthwhile, consult the relevant guidance in [Model routing](
 
 Choose reasoning by the uncertainty of the assignment. Use `low` when the procedure is clear, `medium` when the worker must connect several steps, `high` for competing explanations or significant edge cases, and `xhigh` when results will guide further hypothesis testing. Reserve `max` for an unusually difficult, tightly coupled question. Use `ultra` when authorized parallel delegation can speed up a complex task, usually at the coordinator level. Batch routine items that share the same process and raise effort when the actual reasoning demands it. A clear, consequential brief can warrant a stronger model at `low`.
 
-Check the active spawn tool's schema and explicitly set both `model` and `reasoning_effort` when supported. Use `fork_turns: "none"` when the host requires a fresh context for overrides or a clean brief is appropriate. Include the needed context in `message`. If a pair is unavailable, pick another suitable supported pair from the four candidates or work directly. Role configuration can affect the effective settings. When only inheritance or defaults are available, delegate if the resulting settings are known to offer a suitable pair from the catalog. Otherwise work directly.
+Check the active spawn tool's schema and explicitly set both `model` and `reasoning_effort` when supported. Use `fork_turns: "none"` when the host requires a fresh context for overrides or a clean brief is appropriate. Include the needed context in `message`. If a pair is unavailable, pick another suitable supported pair from the four candidates or work directly. If the user made the unavailable pair a requirement, surface the blocker and preserve that constraint. Role configuration can affect the effective settings. When only inheritance or defaults are available, delegate if the resulting settings are known to offer a suitable pair from the catalog. Otherwise work directly.
 
-Give the worker a brief with the objective, authoritative inputs, settled decisions, assigned read/write scope, expected output, and evidence needed for acceptance. Ask it to return blockers or conflicting evidence with the relevant source. Share the minimum authorized context. Keep external or irreversible actions with the authorized actor and further delegation with the coordinator unless a wider scope is authorized.
+Give the worker the expected outcome, accessible original requirements, assigned read/write scope, and the deciding check. If an original is unavailable to the worker, include the minimum authorized excerpt it needs. Identify any coordinator decisions that govern the task. The worker chooses reversible in-scope methods, verifies the result, and handles routine corrections through completion. When a material decision stays with the coordinator, name it and ask the worker for the relevant facts, options, and consequences. Hold dependent actions until the decision is made. Consult [Delegation boundaries](references/delegation.md) for ambiguity, blocked dependencies, or shared edits. Keep external or irreversible actions with the authorized actor and further delegation with the coordinator unless a wider scope is authorized.
 
 ## Accept, repair, and integrate
 
-Advance independent work while workers run. Use ready results as they arrive and stop work that has become unnecessary when the host supports it. The coordinator, usually the selected Ultra model, inspects every worker result it will use. Apply the smallest sufficient check to the actual result. Examples include a focused test through the normal entry point, a comparison to the original record, and a check of an architectural assumption that determines the outcome. Reuse reliable receipts or sample repetitive low-risk output. For a specific costly risk, use an independent reviewer such as Astra when it can materially improve the decision. Give that reviewer the original evidence and criteria for an independent judgment. The coordinator owns acceptance.
+Advance necessary independent work while workers run. When waiting is the next useful action, use the host's completion notifications where available. Intervene on a decision request, evidence of a blocker or a material drift, or a user change. Use ready results as they arrive and stop work that has become unnecessary when the host supports it. The coordinator, usually the selected Ultra model, inspects every worker result it will use. Apply the smallest sufficient check to the actual result. Examples include a focused test through the normal entry point, a comparison to the original record, and a check of an architectural assumption that determines the outcome. Reuse reliable receipts or sample repetitive low-risk output. For a specific costly risk, use an independent reviewer such as Astra when it can materially improve the decision. Give that reviewer the original evidence and criteria for an independent judgment. The coordinator owns acceptance.
 
 - **Accept** when the result meets the requirements, passes the deciding check, and fits the other accepted parts.
 - **Repair part** when the defect is localized. Identify the issue and the expected correction. Use the same worker for a clear, cheap fix. Give a harder fragment to a more capable worker or handle it directly. Verify the changed part and any dependent result.
