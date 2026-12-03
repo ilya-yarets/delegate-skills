@@ -1,0 +1,6 @@
+interface:
+  display_name: "Delegate"
+  short_description: "Choose and verify an execution path with subagents"
+  default_prompt: "Use $delegate to complete this task and verify the result."
+policy:
+  allow_implicit_invocation: false

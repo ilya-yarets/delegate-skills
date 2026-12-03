@@ -1,0 +1,6 @@
+interface:
+  display_name: "Delegate Improve"
+  short_description: "Test a Delegate patch for your approval"
+  default_prompt: "Use $delegate-improve to reproduce a recurring failure from the evidence in this chat and prepare a tested patch for my approval."
+policy:
+  allow_implicit_invocation: false
