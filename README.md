@@ -29,6 +29,8 @@ $delegate Continue the current task and prioritize time to a verified result.
 $delegate-improve Reproduce the recurring routing problem in this example and prepare a checked patch for my review.
 ```
 
+The skill instructions and examples use English. Give tasks in your preferred language, and specify an output language when the deliverable calls for one.
+
 For automatic proposal preparation, put an explicit instruction in your project’s `AGENTS.md`.
 
 > After a completed and verified Delegate task, if the same failure in its instructions occurred more than once, start one prepare-only $delegate-improve run using a sanitized example from that task. Use a fresh chat in this project when supported. Check the original failure and one neighboring case. Wait for my approval of the exact patch before applying it.
